@@ -1,4 +1,6 @@
-# Drift King (Col du Drift)
+# Face B (album : Col du Drift)
+
+Ancien nom : Drift King.
 
 Jeu de drift 3D sur une route de montagne au coucher du soleil, jouable dans le navigateur.
 
@@ -24,13 +26,13 @@ Jeu de drift 3D sur une route de montagne au coucher du soleil, jouable dans le 
 
 ## Lancer en local
 
-Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossier :
+Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossier `web/` :
 
 ```bash
-python -m http.server 8000
+npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis allez sur http://localhost:8000 (dans le dossier `web/` de Mes Projets : http://localhost:8000/loisirs/drift-king/).
+puis http://localhost:5180/loisirs/drift-king/
 
 ## Structure
 
@@ -52,8 +54,10 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 - **Code** : un seul fichier, `js/main.js` (script classique chargé par `../../assets/three-compat.js`, Three.js r186).
 - **Voiture** : `assets/models/ferrari-458.glb` (Ferrari 458 Italia 2015, Tyler_Dave, CC-BY), cadrée par `fitGLB(g, 4.53, 0)` : avant du modèle sur +Z = avant du jeu. Carrosserie = matériau `Material.001`, teinte `0x1fb5b0`. Roues : `rigWheels` (nœuds `bone_wheel_*`) puis `poseWheel` : rotation `f1·dt/0.38`, braquage `steer × 0.5` (× 0.6 au-dessus de 25 m/s).
 - **Caméras (C, fonction `cam()`)** : 0 Poursuite (distance 7,2 + vitesse × 0,05, hauteur 2,6 ; roulis et champ de vision qui suivent la vitesse) ; 1 Éloignée (distance et hauteur × 1,7) ; 2 Capot (point (0 ; 1,12 ; 0,75) du repère voiture, regard vers (0 ; 0,95 ; 12), champ 70°). Clic + glisser = orbite, retour derrière la voiture après 1,5 s sans glisser.
-- **Sauvegarde** : meilleur score dans `localStorage` clé `cdd_best`.
-- **Aide à l'écran** : `#help` dans `index.html` ; liste des touches du menu = `data-controls` du script `loader.js`.
+- **Sauvegarde** : meilleur score dans `localStorage` clé `cdd_best` ; volume dans `cdd_vol` ; réglages graphiques dans `site.quality.v2` (`assets/quality.js`).
+- **DA** (passe 2) : autoradio de nuit, sobre. Accueil = la scène 3D réelle, assombrie à gauche, avec une seule jaquette de cassette droite (`#menu-start`, pistes A = vue de départ, pistes B = Réglages/Commandes, bouton `#go` « Jouer »). Pause et réglages = façade d'autoradio noire, affichage ambre (`#menu-pause`). HUD = score, cadran de combo et vitesse en ambre (`#hud`). Polices : Oswald (titres, chiffres) et Barlow (interface, 14 px minimum). Palette : noir, papier crème, ambre, orange brûlé pour le seul bouton principal. Fichiers : `index.html`, `style.css`, `js/main.js`. Retirés en passe 2 : bobines et bande magnétique du HUD, afficheurs à segments, cassette dessinée, décor vectoriel.
+- **Qualité** : `js/main.js` charge `assets/perf.js` (patch du renderer, avant sa création) ; Réglages écrit dans `Q` de `assets/quality.js`, puis `save()` et l'événement `gamesettings`.
+- **Aide à l'écran** : `#help` dans `index.html`, visible 8 s au lancement de la partie (`goPlay`) puis masquée ; le HUD est masqué derrière les menus. Commandes listées dans le menu Commandes (Face B, ou Échap en partie).
 
 ## Crédits
 

@@ -1,26 +1,143 @@
-<!doctype html><html data-guide="sol" class="sim" data-lod="1.5"><head>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./assets/theme.css" />
-<link rel="stylesheet" href="./assets/simulateur.css" />
-<script src="./assets/loader.js" data-name="Drift King" data-driving="drift-king" data-menu="#startcard" data-menu-hide="h1|p" data-description="Enchaîne les virages d’une route de montagne en glisse. Garde l’angle, évite les barrières et construis ton combo." data-controls="# Touches de base|Z S Q D / flèches : accélérer, freiner, direction|R : replacer|C : changer de vue (poursuite, éloignée, capot)|# Touches du jeu|Espace : frein à main|Clic + glisser : caméra|Manette : RT gaz · LT frein · stick gauche direction · stick droit caméra · A frein à main · X replacer · Start pause" data-preload="../../assets/models/ferrari-458.glb"></script>
+<!doctype html>
+<html class="sim" lang="fr" data-guide="sol" data-lod="1.5" data-hk-skip="map compass pause">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Face B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/theme.css">
+<link rel="stylesheet" href="./assets/simulateur.css">
+<script src="./assets/loader.js" data-name="Face B" data-driving="drift-king" data-description="Enchaîne les virages d’une route de montagne en glisse. Garde l’angle, évite les barrières et construis ton combo." data-controls="# Touches de base|Z S Q D / flèches : accélérer, freiner, direction|R : replacer|C : changer de vue (poursuite, éloignée, capot)|# Touches du jeu|Espace : frein à main|Clic + glisser : caméra|Manette : RT gaz · LT frein · stick gauche direction · stick droit caméra · A frein à main · X replacer · Start pause" data-preload="../../assets/models/ferrari-458.glb"></script>
 <script src="./assets/driving-base.js"></script>
 <script src="./assets/site.js" data-project="loisirs/drift-king/index.html"></script>
 <script src="./assets/gamepad.js" data-profile="dk"></script>
-<meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="style.css"></head><body>
-<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Col du Drift</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-</head><body>
-<div id="hud">
-<div id="tot" class="g"><small>SCORE</small><b id="tv">0</b><small id="best"></small></div>
-<div id="drift"></div>
-<div id="spd" class="g"><b id="sv">0</b><small>KM/H</small><div id="rpm"><i id="rb"></i></div></div>
-<div id="help">↑ / Z / W accélérer · ↓ / S freiner<br>← → / Q D direction · ESPACE frein à main · R replacer · C vue · clic + glisser : caméra</div>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Accueil : une jaquette sur la scène 3D réelle. Pistes A = vue de départ, pistes B = options. -->
+<div id="menu-start">
+  <section class="jacket" aria-label="Face B, jaquette de cassette">
+    <header>
+      <h1>Face B</h1>
+      <p class="album">Col du Drift</p>
+    </header>
+    <div class="sides">
+      <div>
+        <p class="side-title">Face A · Partie</p>
+        <ol class="tracks">
+          <li><button type="button" data-act="view" data-v="0"><b>A1</b><span>Poursuite</span></button></li>
+          <li><button type="button" data-act="view" data-v="1"><b>A2</b><span>Éloignée</span></button></li>
+          <li><button type="button" data-act="view" data-v="2"><b>A3</b><span>Capot</span></button></li>
+        </ol>
+      </div>
+      <div>
+        <p class="side-title">Face B · Options</p>
+        <ol class="tracks">
+          <li><button type="button" data-act="settings"><b>B1</b><span>Réglages</span></button></li>
+          <li><button type="button" data-act="commands"><b>B2</b><span>Commandes</span></button></li>
+        </ol>
+      </div>
+    </div>
+    <footer>
+      <p>Record <span id="recS">0</span></p>
+      <button type="button" id="go" class="play" data-act="play">Jouer</button>
+    </footer>
+  </section>
 </div>
-<div id="pause" style="display:none;position:fixed;inset:0;z-index:50;place-items:center;padding:16px"><div class="card"><h1>PAUSE</h1><button type="button" onclick="setPause(false)">Reprendre</button><button type="button" onclick="setPause(false);reset()">Recommencer</button></div></div><div id="start"><div id="startcard"><h1>COL DU DRIFT</h1><p>Une route de montagne au coucher du soleil. Entre en virage avec de la vitesse, lâche le frein à main ou les gaz et tiens l'angle le plus longtemps possible. Touche la glissière et ton combo est perdu.</p><button id="go">Prendre la route</button></div></div>
+
+<!-- Menus en partie : façade d'autoradio noire, affichage ambre -->
+<div id="menu-pause" class="radio" hidden>
+  <div class="faceplate">
+    <div class="fp-top"><span class="brand">Face B</span></div>
+    <div class="display"><span class="lbl">Score</span><span id="pdisp" class="amber">0</span></div>
+
+    <div data-view="pause" class="keys">
+      <button type="button" class="key" data-act="resume">Lecture</button>
+      <button type="button" class="key" data-act="restart">Rembobiner</button>
+      <button type="button" class="key" data-act="settings">Réglages</button>
+      <button type="button" class="key" data-act="commands">Commandes</button>
+    </div>
+
+    <div data-view="settings" hidden>
+      <h2 class="sec">Réglages</h2>
+      <div class="row"><span>Qualité</span><div class="opts">
+        <button type="button" class="key" data-set="mode" data-v="auto">Auto</button>
+        <button type="button" class="key" data-set="mode" data-v="haut">Haut</button>
+        <button type="button" class="key" data-set="mode" data-v="moyen">Moyen</button>
+        <button type="button" class="key" data-set="mode" data-v="bas">Bas</button>
+      </div></div>
+      <div class="row"><span>Ombres</span><div class="opts">
+        <button type="button" class="key" data-set="shadows" data-v="1">Oui</button>
+        <button type="button" class="key" data-set="shadows" data-v="0">Non</button>
+      </div></div>
+      <div class="row"><span>Distance</span><div class="opts">
+        <button type="button" class="key" data-set="dist" data-v="court">Courte</button>
+        <button type="button" class="key" data-set="dist" data-v="normal">Normale</button>
+        <button type="button" class="key" data-set="dist" data-v="long">Longue</button>
+      </div></div>
+      <div class="row"><span>Petits objets</span><div class="opts">
+        <button type="button" class="key" data-set="small" data-v="1">Oui</button>
+        <button type="button" class="key" data-set="small" data-v="0">Non</button>
+      </div></div>
+      <div class="row"><span>Images/s</span><div class="opts">
+        <button type="button" class="key" data-set="fps30" data-v="0">60</button>
+        <button type="button" class="key" data-set="fps30" data-v="1">30</button>
+      </div></div>
+      <div class="row"><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-vol aria-label="Volume"></div>
+      <button type="button" class="key wide" data-act="back">Retour</button>
+    </div>
+
+    <div data-view="commands" hidden>
+      <h2 class="sec">Commandes</h2>
+      <dl class="cmds">
+        <dt>Z / ↑</dt><dd>accélérer</dd>
+        <dt>S / ↓</dt><dd>freiner</dd>
+        <dt>Q D / ← →</dt><dd>diriger</dd>
+        <dt>Espace</dt><dd>frein à main</dd>
+        <dt>R</dt><dd>replacer la voiture</dd>
+        <dt>C</dt><dd>changer de vue (poursuite, éloignée, capot)</dd>
+        <dt>Clic + glisser</dt><dd>tourner la caméra</dd>
+        <dt>Échap / Tab</dt><dd>pause, revenir d'un cran</dd>
+        <dt>Manette</dt><dd>RT gaz · LT frein · stick gauche direction · stick droit caméra · A frein à main · X replacer · Start pause</dd>
+      </dl>
+      <button type="button" class="key wide" data-act="back">Retour</button>
+    </div>
+  </div>
+</div>
+
+<!-- Conduite : score, combo (cadran), vitesse. Tout en ambre, sans décor. -->
+<div id="hud" hidden>
+  <div id="score" class="readout">
+    <span class="lbl">Score</span>
+    <b id="tv" class="amber">0</b>
+    <span id="best" class="rec"></span>
+  </div>
+  <div id="vu" class="readout">
+    <svg class="dial" viewBox="0 0 200 110" aria-hidden="true">
+      <path d="M22 96 A78 78 0 0 1 178 96" fill="none" stroke="#3a3a3a" stroke-width="3"/>
+      <path d="M140 96 A78 78 0 0 1 178 96" fill="none" stroke="#e8a13a" stroke-width="3"/>
+      <g stroke="#6b6258" stroke-width="2">
+        <line x1="30" y1="72" x2="40" y2="76"/><line x1="46" y1="46" x2="54" y2="53"/>
+        <line x1="100" y1="18" x2="100" y2="28"/><line x1="154" y1="46" x2="146" y2="53"/>
+        <line x1="170" y1="72" x2="160" y2="76"/>
+      </g>
+      <line id="vuneedle" x1="100" y1="96" x2="100" y2="30" stroke="#e8a13a" stroke-width="2.5" stroke-linecap="round" transform="rotate(-70 100 96)"/>
+      <circle cx="100" cy="96" r="4" fill="#e8a13a"/>
+    </svg>
+    <b id="drift"></b>
+  </div>
+  <div id="spd" class="readout">
+    <b id="sv" class="amber">0</b>
+    <span class="lbl">km/h</span>
+  </div>
+  <p id="help">Z S Q D conduire · Espace frein à main · R replacer · C vue · Échap pause</p>
+</div>
+<button type="button" id="pause-btn" data-act="pause" hidden>Pause</button>
+
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"}}</script>
 <script type="module" src="./assets/three-compat.js" data-scripts="js/main.js"></script>
-</body></html>
-
-</body></html>
+</body>
+</html>
