@@ -4,7 +4,7 @@ Ancien nom : Drift King.
 
 Jeu de drift 3D sur une route de montagne au coucher du soleil, jouable dans le navigateur.
 
-**▶ Démo en ligne : [https://yoannservices.github.io/drift-king/](https://yoannservices.github.io/drift-king/)**
+**▶ Démo en ligne : [https://yoannservices.github.io/face-b/](https://yoannservices.github.io/face-b/)**
 
 ## Fonctionnalités
 
@@ -32,7 +32,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis http://localhost:5180/loisirs/drift-king/
+puis http://localhost:5180/loisirs/face-b/
 
 ## Structure
 
