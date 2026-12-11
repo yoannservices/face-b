@@ -1,4 +1,4 @@
-# Face B (album : Col du Drift)
+# Drift en montagne – Face B (album : Col du Drift)
 
 Ancien nom : Drift King.
 
@@ -32,7 +32,7 @@ Aucune installation : ouvrez `index.html` dans un navigateur, ou servez le dossi
 npx --yes http-server . -p 5180 -c-1 -o
 ```
 
-puis http://localhost:5180/loisirs/face-b/
+puis http://localhost:5180/loisirs/drift-montagne-face-b/
 
 ## Structure
 
@@ -62,3 +62,7 @@ Résumé de ce que fait le code, tenu à jour à chaque modification : le lire s
 ## Crédits
 
 Modèle de voiture : [2015 Ferrari 458 Italia](https://sketchfab.com/3d-models/2015-ferrari-458-italia-e0e86e4a9b25412badfa5c4b7e78c659) par Dave Bored (@Tyler_Dave), licence CC-BY 4.0, fichier `assets/models/ferrari-458.glb` (voir `assets/models/CREDITS.md`).
+
+
+## Interface (2026-12-11)
+Thème sombre et calme (bloc daté à la fin de `style.css`).

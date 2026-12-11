@@ -137,3 +137,9 @@ html.ui-mini body:not(.home) .ui-bar { opacity: 0; pointer-events: none; visibil
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ---------- 2026-12-11 : sombre, calme, élégant ---------- */
+:root{--paper:#171310;--ink:#ede4d3;--ink-2:#a79c8d;--rule:#3a322b;--accent:#b97c52;--amber:#dca766;--amber-d:#dca766;--title:'Playfair Display',Georgia,serif}
+.jacket{background:rgba(23,19,16,.82);backdrop-filter:blur(14px);border-radius:16px}
+.play{border-radius:999px}
+html.ui-mini .ui-bar{background:#171310;border-color:#3a322b;color:#ede4d3}
