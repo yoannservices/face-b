@@ -143,3 +143,7 @@ html.ui-mini body:not(.home) .ui-bar { opacity: 0; pointer-events: none; visibil
 .jacket{background:rgba(23,19,16,.82);backdrop-filter:blur(14px);border-radius:16px}
 .play{border-radius:999px}
 html.ui-mini .ui-bar{background:#171310;border-color:#3a322b;color:#ede4d3}
+
+/* ---------- 2026-12-11 : affichage en jeu allégé ---------- */
+#vu{display:none!important}
+#hud #score,#hud #spd,#pn{background:rgba(10,12,16,.55)!important;border-color:transparent!important;box-shadow:none!important;border-radius:12px}
